@@ -101,6 +101,12 @@ class MainViewModel : ViewModel() {
         return MyRepository.getUserPassword()
     }
 
+    val bannerAdUnitId: String
+        get() = MyRepository.getBannerAdUnitId()
+
+    fun getImageUrl(path: String?, size: String = "w500"): String =
+        MyRepository.getImageUrl(path, size)
+
 
 
     @RequiresPermission(Manifest.permission.ACCESS_NETWORK_STATE)

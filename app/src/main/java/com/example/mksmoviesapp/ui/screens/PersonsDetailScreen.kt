@@ -118,7 +118,7 @@ fun PersonsDetailScreen(popularPersons: PopularPersonList?, viewModel: MainViewM
                     shape = RoundedCornerShape(5.dp)
                 ) {
                     AsyncImage(
-                        model = "https://image.tmdb.org/t/p/w500" + it.profile_path,
+                        model = viewModel.getImageUrl(it.profile_path),
                         contentDescription = null,
                         modifier = Modifier
                             .fillMaxWidth()

@@ -21,16 +21,24 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        val localProperties = Properties().apply {
+        val secretsProperties = Properties().apply {
             val content = providers.fileContents(
-                rootProject.layout.projectDirectory.file("local.properties")
+                rootProject.layout.projectDirectory.file("secrets.properties")
             ).asText.orNull
             if (content != null) {
                 load(content.reader())
             }
         }
-        val tmdbApiKey = localProperties.getProperty("TMDB_API_KEY") ?: ""
-        buildConfigField("String", "TMDB_API_KEY", "\"$tmdbApiKey\"")
+        fun secretValue(key: String): String =
+            secretsProperties.getProperty(key)?.trim().orEmpty()
+
+        buildConfigField("String", "TMDB_API_KEY", "\"${secretValue("TMDB_API_KEY")}\"")
+        buildConfigField("String", "TMDB_BASE_URL", "\"${secretValue("TMDB_BASE_URL")}\"")
+        buildConfigField("String", "TMDB_IMAGE_BASE_URL", "\"${secretValue("TMDB_IMAGE_BASE_URL")}\"")
+        buildConfigField("String", "ADMOB_BANNER_AD_UNIT_ID", "\"${secretValue("ADMOB_BANNER_AD_UNIT_ID")}\"")
+        buildConfigField("String", "PREF_NAME", "\"${secretValue("PREF_NAME")}\"")
+
+        manifestPlaceholders["ADMOB_APP_ID"] = secretValue("ADMOB_APP_ID")
     }
 
     sourceSets.getByName("debug") {

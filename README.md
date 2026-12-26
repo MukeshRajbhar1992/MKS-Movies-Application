@@ -24,11 +24,16 @@ An Android movies, TV shows, and popular people discovery app built with **Kotli
 ## Setup
 
 1. Clone this repository.
-2. Copy `local.properties.example` to `local.properties` (or open the project in Android Studio to generate `sdk.dir`).
-3. Add your TMDB API key to `local.properties`:
+2. Ensure `local.properties` points to your Android SDK (`sdk.dir`), or open the project in Android Studio to generate it.
+3. Copy `secrets.properties.example` to `secrets.properties` and fill in your keys/configuration:
    ```properties
    TMDB_API_KEY=your_tmdb_api_key_here
+   TMDB_BASE_URL=https://api.themoviedb.org
+   TMDB_IMAGE_BASE_URL=https://image.tmdb.org/t/p/
+   ADMOB_APP_ID=ca-app-pub-3940256099942544~3347511713
+   ADMOB_BANNER_AD_UNIT_ID=ca-app-pub-3940256099942544/9214589741
+   PREF_NAME=your_pref_name_here
    ```
 4. Sync Gradle and run the `app` configuration on an emulator or device.
 
-> Note: `local.properties` is excluded via `.gitignore` so your API key is never committed to version control.
+> Note: Both `local.properties` and `secrets.properties` are excluded via `.gitignore` so sensitive keys are never committed to version control.

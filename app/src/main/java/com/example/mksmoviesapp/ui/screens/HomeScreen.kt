@@ -186,7 +186,7 @@ fun HomeScreen(navControllerP: NavHostController,viewModel: MainViewModel,dashbo
                     .height(200.dp)
                     .border(width = 0.1.dp, color = Color.DarkGray, shape = RectangleShape)
             ) {
-                BannerAdView()
+                BannerAdView(adUnitId = viewModel.bannerAdUnitId)
             }
             Box(
                 modifier = Modifier
@@ -473,7 +473,7 @@ fun PagerScreenListMoviesLayout() {
 }
 
 @Composable
-fun BannerAdView() {
+fun BannerAdView(adUnitId: String) {
     val lifecycleOwner = LocalLifecycleOwner.current
 
     Column(
@@ -501,8 +501,7 @@ fun BannerAdView() {
             factory = { context ->
                 AdView(context).apply {
                     setAdSize(AdSize.BANNER)
-                    // Google's official TEST banner ad unit ID — safe to use, always fills
-                    adUnitId = "ca-app-pub-3940256099942544/9214589741"
+                    this.adUnitId = adUnitId
                     loadAd(AdRequest.Builder().build())
                 }
             },

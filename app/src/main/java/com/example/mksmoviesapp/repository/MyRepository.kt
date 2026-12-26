@@ -47,6 +47,11 @@ object MyRepository {
         return sharedPreferences.getString(AppConstants.USER_CONFIRM_PASSWORD,"").toString()
     }
 
+    fun getBannerAdUnitId(): String = AppConstants.ADMOB_BANNER_AD_UNIT_ID
+
+    fun getImageUrl(path: String?, size: String = "w500"): String =
+        AppConstants.imageUrl(path, size)
+
 
     fun getPopularMovies(callback: (result: List<MoviesList>)-> Unit){
         try {

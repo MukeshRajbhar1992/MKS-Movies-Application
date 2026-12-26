@@ -50,6 +50,7 @@ import com.example.mksmoviesapp.database.MyListItem
 import com.example.mksmoviesapp.model.MoviesList
 import com.example.mksmoviesapp.model.PopularPersonList
 import com.example.mksmoviesapp.model.TvShowsList
+import com.example.mksmoviesapp.utils.AppConstants
 import com.example.mksmoviesapp.utils.Screen
 import com.example.mksmoviesapp.viewModel.MainViewModel
 
@@ -124,7 +125,7 @@ fun MyListRow(item: MyListItem) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             AsyncImage(
-                model = "https://image.tmdb.org/t/p/w185${item.backdropPath}",
+                model = AppConstants.imageUrl(item.backdropPath, size = "w185"),
                 contentDescription = item.title,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
@@ -204,7 +205,7 @@ fun moviesAndTVShowsUi(modifier: Modifier = Modifier, moviesAndTVShowsData: MyLi
     ) {
 //        Log.d("fav", "size=${moviestAvshows.size}, loading=${isLoading.value}")
         AsyncImage(
-            model = "https://image.tmdb.org/t/p/w500" + moviesAndTVShowsData.backdropPath,
+            model = AppConstants.imageUrl(moviesAndTVShowsData.backdropPath),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),       // Makes image span the whole card
             contentScale = ContentScale.Crop
@@ -251,7 +252,7 @@ fun MyGridItem(
 ) {
     Column(modifier = modifier) {
         AsyncImage(
-            model = "https://image.tmdb.org/t/p/w342${item.backdropPath}",
+            model = AppConstants.imageUrl(item.backdropPath, size = "w342"),
             contentDescription = item.title,
             contentScale = ContentScale.Crop,
             modifier = Modifier

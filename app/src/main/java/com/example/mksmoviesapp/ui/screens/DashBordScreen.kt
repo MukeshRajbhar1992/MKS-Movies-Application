@@ -65,6 +65,7 @@ import com.example.mksmoviesapp.model.TvShowsList
 import com.example.mksmoviesapp.ui.component.AppBottomBar
 import com.example.mksmoviesapp.ui.component.AppTopBar
 import com.example.mksmoviesapp.ui.graph.AppBottomBarNavigation
+import com.example.mksmoviesapp.utils.AppConstants
 import com.example.mksmoviesapp.utils.Screen
 import com.example.mksmoviesapp.viewModel.MainViewModel
 import kotlinx.coroutines.launch
@@ -271,7 +272,7 @@ fun WatchingContinueUi(watchingContinueMovies: MoviesList) {
         shape = RoundedCornerShape(3.dp)
     ) {
         AsyncImage(
-            model = "https://image.tmdb.org/t/p/w500" + watchingContinueMovies.backdrop_path,
+            model = AppConstants.imageUrl(watchingContinueMovies.backdrop_path),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop
@@ -382,7 +383,7 @@ fun PopularPersonUi(modifier: Modifier = Modifier, personList: PopularPersonList
         shape = RoundedCornerShape(3.dp)
     ) {
         AsyncImage(
-            model = "https://image.tmdb.org/t/p/w500" + personList.profile_path,
+            model = AppConstants.imageUrl(personList.profile_path),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),       // Makes image span the whole card
             contentScale = ContentScale.Crop
@@ -406,7 +407,7 @@ fun PopularTvShowsUi(modifier: Modifier = Modifier, tvShows: TvShowsList, onClic
         shape = RoundedCornerShape(3.dp)
     ) {
         AsyncImage(
-            model = "https://image.tmdb.org/t/p/w500" + tvShows.backdrop_path,
+            model = AppConstants.imageUrl(tvShows.backdrop_path),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),       // Makes image span the whole card
             contentScale = ContentScale.Crop
@@ -450,7 +451,7 @@ fun PopularMoviesUi(modifier: Modifier = Modifier, movies: MoviesList, onClick: 
         shape = RoundedCornerShape(3.dp)
     ) {
         AsyncImage(
-            model = "https://image.tmdb.org/t/p/w500" + movies.backdrop_path,
+            model = AppConstants.imageUrl(movies.backdrop_path),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),       // Makes image span the whole card
             contentScale = ContentScale.Crop

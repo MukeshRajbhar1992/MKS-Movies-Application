@@ -121,7 +121,7 @@ fun TvShowsDetailScreen(tvShows: TvShowsList?,viewModel: MainViewModel) {
                     shape = RoundedCornerShape(5.dp)
                 ) {
                     AsyncImage(
-                        model = "https://image.tmdb.org/t/p/w500" + it.backdrop_path,
+                        model = viewModel.getImageUrl(it.backdrop_path),
                         contentDescription = null,
                         modifier = Modifier
                             .fillMaxWidth()
